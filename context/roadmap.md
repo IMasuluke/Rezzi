@@ -24,7 +24,7 @@ Each phase adds its own criteria below. Evidence before real venues is synthetic
 
 ## P0 Foundations (done 2026-12-13)
 Monorepo, Hono Worker, D1, CI, OpenAPI skeleton, production on `rezzi.thelowlydev.com`, staging Worker and D1, licenses, decision log.
-Still to do in P0: Cloudflare API token and GitHub secrets for CI deploys (D-035); `design/BRIEFING.md` (D-036); `/spec-design` for Phase 1 (see open design questions in `decisions.md`); Umami Smokehouse model data.
+Still to do in P0: Cloudflare API token and GitHub secrets for CI deploys (D-035); `design/BRIEFING.md` (D-036); `/spec-check` on `plans/2026-12-13-rezzi-phase-1.md` and the spikes it lists; Umami Smokehouse model data.
 
 ## P1 Engine + owner dashboard
 Scope: Google sign-in, venue setup, hours and service periods, closures, seat cap and sitting length, availability, create and cancel booking, owner day list that auto-refreshes, manual booking, blocks, staff PIN view, booking detail, hosted booking page (functional, minimal), per-venue quota metering and rate limits, signup waitlist at the 50-venue cap with Turnstile, CSV export, usage check job and alerts (D-040).

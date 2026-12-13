@@ -16,6 +16,7 @@ Load on demand:
 - `context/google.md` — Google Maps and Reserve with Google options
 - `context/fair-usage.md` — free-tier limits, budget math, quotas, circuit breaker, metering design
 - `context/infra.md` — Cloudflare account, Worker, D1 ids, deploy commands
+- `plans/2026-12-13-rezzi-phase-1.md` — Phase 1 technical design (architecture, flows, data, API, UI, assumptions); `docs/adr/` holds the key ADRs
 - `context/roadmap.md` — phased plan and definition of done per phase
 
 ## Rules
