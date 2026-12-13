@@ -15,6 +15,12 @@ flowchart LR
     E4 --> P5[P5 Grow]
 ```
 
+## Proposed re-sequencing after the Google-first pivot (D-048, pending confirmation)
+- P1 Engine + dashboard: unchanged, but onboarding is designed for minimum configuration (D-049) and includes a guided "add the link to your Google listing" step (manual R1). Privacy policy and terms pages move into P1 because Google verification needs them (D-051).
+- P2 Google connect (new): incremental `business.manage` consent, location picker, prefill name, address, phone and hours from the Business Profile, create and maintain the reservation link through the Place Actions API, "Live on Google" status and link health check.
+- Then Diner surface (website embed), Integrate, Notify, Grow as before.
+- Parallel track, not a phase: Business Link or Reserve with Google partnership once the operating entity and traction exist (`google.md` R2, R3).
+
 ## Gates every evaluation period must clear (D-031)
 1. Zero overbookings in a 1,000-parallel-request test on the last seats.
 2. A simulated 50-venue peak day uses under 50% of every daily free-tier limit (`fair-usage.md`).

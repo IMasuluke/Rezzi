@@ -15,7 +15,7 @@ Statuses: Accepted (stated by the maintainer), Proposed (recommended, awaiting c
 | D-009 | Availability: total seat cap plus a typical sitting length (dwell time); a booking holds its seats across overlapping slots; behind an `AvailabilityStrategy` interface so table-based can follow | Accepted | 2026-12-13 | Maintainer chose seat cap + dwell; realistic without table setup |
 | D-010 | Owner auth: Sign in with Google (OAuth); diners have no accounts, only tokenised cancel/modify links. Magic link and other methods are a later addition | Accepted | 2026-12-13 | Maintainer chose Google sign-in; avoids email sending and password storage in early phases |
 | D-011 | License: AGPL-3.0 server, MIT widget and SDKs | Accepted | 2026-12-13 | Maintainer said yes; repo owner sign-off still tracked in D-016 |
-| D-012 | Google: G0 booking link and G1 JSON-LD in v1; Reserve with Google parked | Proposed | 2026-12-13 | See google.md |
+| D-012 | Google: booking link on the Business Profile is the first channel (see D-048); JSON-LD on the booking page; Reserve with Google partnership parked as a later track | Proposed | 2026-12-13 | Superseded in detail by google.md research and D-048 |
 | D-013 | Maps features: deep link only in MVP; no paid Maps API on a shared key | Proposed | 2026-12-13 | Avoid open-ended cost |
 | D-014 | Sustainability model for the hosted free tier. Stay inside free tiers via fair usage (D-017); anything that costs money is a separate money decision | Open | 2026-12-13 | See options.md §SUSTAIN and fair-usage.md |
 | D-015 | Name "Rezzi" cleared (trademark, domain, "Make a Rezzy" collision) | Open | 2026-12-13 | Check before public launch |
@@ -45,6 +45,10 @@ Statuses: Accepted (stated by the maintainer), Proposed (recommended, awaiting c
 | D-039 | Hosted service lives at `rezzi.thelowlydev.com` (subdomain, no new spend) until the name is cleared (D-015) | Accepted | 2026-12-13 | Maintainer; live |
 | D-040 | Ops alerts: Cloudflare usage notifications plus a scheduled usage check that opens a labelled GitHub issue at 70/85/95% | Accepted | 2026-12-13 | Maintainer |
 | D-041 | Guest data is per-venue only; venues may flag no-shows on their own guests; no cross-venue sharing or platform-wide scoring | Accepted | 2026-12-13 | Maintainer; keeps POPIA exposure low |
+| D-048 | Pivot: the first product is for Google Business Profile holders. An admin portal captures minimum business details and Rezzi puts a reservation button on their Google listing; website embed becomes secondary | Proposed | 2026-12-13 | Maintainer direction 2026-12-13; mechanism per google.md R1 |
+| D-049 | Minimum configuration: after Google sign-in the owner confirms business name, seat count and opening hours (prefilled from the Business Profile once connected); everything else uses D-037 defaults | Proposed | 2026-12-13 | Maintainer: minimal configuration, it just works |
+| D-050 | Connect Google Business Profile is a separate, incremental consent (`business.manage`) so basic sign-in and manual link pasting work before Google approves API access | Proposed | 2026-12-13 | Approval and verification are long-lead and outside our control |
+| D-051 | Start long-lead Google items now: Business Profile API access application, OAuth app verification, privacy policy and terms pages live, a qualifying verified Business Profile (60+ days, with website) to apply with | Proposed | 2026-12-13 | See google.md R1 prerequisites |
 
 ## Open design questions (the maintainer does not need to answer these)
 Resolved in `/spec-design` before Phase 1 code: atomic multi-slot capacity check on D1 (single conditional insert plus counter update in one batch versus a Durable Object per venue); Google OAuth session and CSRF design; staff PIN brute-force limits; slot-load table shape; usage metering without burning row writes.
