@@ -12,8 +12,8 @@ Statuses: Accepted (stated by the maintainer), Proposed (recommended, awaiting c
 | D-006 | Stack: TypeScript, Hono, SQLite dialect (D1 hosted, libSQL self-hosted); Preact or Lit widget; React dashboard. TypeScript over Go confirmed; framework and widget library details still proposed | Accepted | 2026-12-13 | Maintainer confirmed TS over Go; one codebase on free tier and self-host; see options.md §STACK |
 | D-007 | Delivery: businesses sign up to a hosted multi-tenant service; self-host from the same codebase stays possible | Accepted | 2026-12-13 | Maintainer: this is something businesses sign up to |
 | D-008 | Integration order: link, embed, API plus webhooks, ICS, then WordPress plugin | Proposed | 2026-12-13 | Lowest owner effort first |
-| D-009 | Availability: covers per slot behind a strategy interface | Proposed | 2026-12-13 | No table setup for owners |
-| D-010 | Owner auth: magic link; diners tokenised links, no accounts | Proposed | 2026-12-13 | No password surface |
+| D-009 | Availability: total seat cap plus a typical sitting length (dwell time); a booking holds its seats across overlapping slots; behind an `AvailabilityStrategy` interface so table-based can follow | Accepted | 2026-12-13 | Maintainer chose seat cap + dwell; realistic without table setup |
+| D-010 | Owner auth: Sign in with Google (OAuth); diners have no accounts, only tokenised cancel/modify links. Magic link and other methods are a later addition | Accepted | 2026-12-13 | Maintainer chose Google sign-in; avoids email sending and password storage in early phases |
 | D-011 | License: AGPL-3.0 server, MIT widget and SDKs | Accepted | 2026-12-13 | Maintainer said yes; repo owner sign-off still tracked in D-016 |
 | D-012 | Google: G0 booking link and G1 JSON-LD in v1; Reserve with Google parked | Proposed | 2026-12-13 | See google.md |
 | D-013 | Maps features: deep link only in MVP; no paid Maps API on a shared key | Proposed | 2026-12-13 | Avoid open-ended cost |
@@ -27,6 +27,24 @@ Statuses: Accepted (stated by the maintainer), Proposed (recommended, awaiting c
 | D-021 | Reminders are email only, and only in a later phase | Accepted | 2026-12-13 | Maintainer |
 | D-022 | Rollout is multi-phase with an evaluation period between phases | Accepted | 2026-12-13 | Maintainer |
 | D-023 | Alpha deployed to the maintainer's Cloudflare account on workers.dev; move to a project-owned account before public launch | Accepted | 2026-12-13 | Fastest way to settle configuration; see infra.md |
+| D-024 | Phase 1 = booking engine + owner dashboard, hosted booking page only; no embed, no email | Accepted | 2026-12-13 | Maintainer; smallest independently evaluable slice |
+| D-025 | Evaluation evidence before real venues: synthetic load and concurrency tests against the free-tier budget, plus a mock service modelled on Umami Smokehouse | Accepted | 2026-12-13 | Maintainer |
+| D-026 | Venues join by open signup with a waitlist beyond the 50-venue cap | Accepted | 2026-12-13 | Maintainer; needs signup abuse controls (Turnstile, verified Google identity) |
+| D-027 | Early-phase confirmation: on-screen confirmation page with saved cancel/modify link and add-to-calendar file; owner watches an auto-refreshing dashboard | Accepted | 2026-12-13 | Maintainer; email notifications are a later phase (D-021) |
+| D-028 | Diner contact: phone required (SA format validation), email optional | Accepted | 2026-12-13 | Maintainer |
+| D-029 | Staff access: one owner login plus a shared venue-PIN staff view; no individual staff accounts yet | Accepted | 2026-12-13 | Maintainer |
+| D-030 | Rollout order: P1 engine + dashboard, P2 diner surface (polished page, embed, accessibility), P3 integrate (webhooks, ICS, API keys, Google link, JSON-LD), P4 notify (email, reminders), P5 grow (WordPress plugin, self-host guide); evaluation period after each | Accepted | 2026-12-13 | Maintainer |
+| D-031 | Exit gates per phase: zero overbookings in a 1,000-parallel-request test; simulated 50-venue peak day under 50% of every daily free-tier limit; p95 availability under 300 ms; timed owner walkthrough of setup plus first booking under 15 minutes | Accepted | 2026-12-13 | Maintainer |
+| D-032 | Data residency: D1 in WEUR (no African region); disclose cross-border processing in the privacy policy; minimal PII and retention limits; revisit if a venue requires SA-resident data | Accepted | 2026-12-13 | Maintainer |
+| D-033 | Booking confirmation: auto-confirm by default; request-to-book is an optional per-venue mode added later | Accepted | 2026-12-13 | Maintainer |
+| D-034 | Operating entity: THELOWLYDEV (Pty) Ltd operates the hosted service; legal documents (terms, privacy, fair usage) written for it before public launch | Accepted | 2026-12-13 | Maintainer |
+| D-035 | Environments: feature branches to `dev` by PR, `dev` auto-deploys to a staging Worker and D1; `main` deploys to production via PR from `dev`; scoped Cloudflare API token held as a GitHub secret | Accepted | 2026-12-13 | Maintainer |
+| D-036 | UI design: write `design/BRIEFING.md`, produce designs in Claude Design, import, then implement | Accepted | 2026-12-13 | Maintainer |
+| D-037 | New-venue defaults: sitting 90 min, slots every 30 min, lead time 2 h, cutoff 1 h, horizon 60 days, free cancellation until 2 h before, max party 8 (larger groups told to phone) | Accepted | 2026-12-13 | Maintainer; all editable per venue |
+| D-038 | Diner pages are English only in the first release; all strings in a message catalogue so Afrikaans and isiZulu can be contributed | Accepted | 2026-12-13 | Maintainer |
+| D-039 | Hosted service lives at `rezzi.thelowlydev.com` (subdomain, no new spend) until the name is cleared (D-015) | Accepted | 2026-12-13 | Maintainer; live |
+| D-040 | Ops alerts: Cloudflare usage notifications plus a scheduled usage check that opens a labelled GitHub issue at 70/85/95% | Accepted | 2026-12-13 | Maintainer |
+| D-041 | Guest data is per-venue only; venues may flag no-shows on their own guests; no cross-venue sharing or platform-wide scoring | Accepted | 2026-12-13 | Maintainer; keeps POPIA exposure low |
 
-## Open questions for the maintainer
-Tracked in the planning Q&A; answers are folded into the entries above.
+## Open design questions (the maintainer does not need to answer these)
+Resolved in `/spec-design` before Phase 1 code: atomic multi-slot capacity check on D1 (single conditional insert plus counter update in one batch versus a Durable Object per venue); Google OAuth session and CSRF design; staff PIN brute-force limits; slot-load table shape; usage metering without burning row writes.

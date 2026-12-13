@@ -23,6 +23,7 @@ Load on demand:
 - Scope guard: anything in "Out of scope" in `context/product.md` needs a decision entry before any code is written.
 - Stack is decided (D-006): TypeScript, Hono, SQLite dialect. Hosted on Cloudflare free tiers, so every feature must respect `context/fair-usage.md`: per-venue quotas, cheap reads, few row writes, 10 ms CPU per request.
 - South Africa first: SAST, ZAR, POPIA.
+- Phases and gates are in `context/roadmap.md`; do not start a phase's work until the previous evaluation period has closed and the maintainer says go.
 - Commands: `pnpm test`, `pnpm typecheck`, `pnpm lint`, `pnpm deploy`. Run all three checks before committing.
 - Contract-first: write `api/openapi.yaml` before implementing endpoints.
 - This repo belongs to `IMasuluke`; the maintainer here is a collaborator. The maintainer has push access. Day-to-day work goes to `dev`; do not push to `main`, and only push when asked.

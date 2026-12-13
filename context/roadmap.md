@@ -1,18 +1,54 @@
 # Roadmap
 
-Phases are proposals pending the planning Q&A. Each ends with something a real venue can use. After every phase there is an evaluation period (D-022): ship, observe against the exit criteria, then decide to proceed, adjust or stop. Phase boundaries and evaluation criteria are being defined in the planning Q&A and will replace this table.
+Accepted shape (D-022, D-030, D-031): five phases, each followed by an evaluation period. Work for a phase does not start until the previous evaluation has closed and the maintainer says go.
 
-P0 scaffold and first deploy are done: monorepo, Hono Worker, D1, CI, alpha at https://rezzi.thelowlydev.workers.dev (see `infra.md`).
+```mermaid
+flowchart LR
+    P0[P0 Foundations - done] --> P1[P1 Engine + dashboard]
+    P1 --> E1{{Eval 1}}
+    E1 --> P2[P2 Diner surface]
+    P2 --> E2{{Eval 2}}
+    E2 --> P3[P3 Integrate]
+    P3 --> E3{{Eval 3}}
+    E3 --> P4[P4 Notify]
+    P4 --> E4{{Eval 4}}
+    E4 --> P5[P5 Grow]
+```
 
-| Phase | Goal | Done when |
-|---|---|---|
-| P0 Foundations | Decisions D-006 to D-011 and D-016 accepted; OpenAPI contract for venues, availability, bookings; repo scaffold, CI, license files | Contract lints clean; the Hartbeespoort pilot venue confirmed |
-| P1 Booking core | Venue setup, hours, capacity, availability, create and cancel booking, concurrency-safe, per-venue quota metering and rate limits | Property tests prove no overbooking under parallel requests |
-| P2 Owner dashboard | Magic-link login, day list, confirm and cancel, manual booking, blocks, CSV export | Owner can run a service from a phone |
-| P3 Diner surface | Hosted booking page, embeddable widget, confirmation and cancel emails, accessibility pass | Embed works on Wix, Squarespace, WordPress and plain HTML |
-| P4 Integrate | Webhooks, ICS feed, API keys, JSON-LD, Google Business Profile guide | Pilot venues live and taking real bookings |
-| P5 Grow | WordPress plugin, optional SMS plugin, self-host guide and Docker image, i18n | Third-party self-host install reported working |
-| Later | Table-based availability, waitlist, Reserve with Google partnership, optional geocoding | Triggered by real demand only |
+## Gates every evaluation period must clear (D-031)
+1. Zero overbookings in a 1,000-parallel-request test on the last seats.
+2. A simulated 50-venue peak day uses under 50% of every daily free-tier limit (`fair-usage.md`).
+3. p95 availability response under 300 ms.
+4. A timed walkthrough: a non-technical owner completes setup and a first booking in under 15 minutes.
+Each phase adds its own criteria below. Evidence before real venues is synthetic load plus a mock service modelled on Umami Smokehouse (D-025, D-019).
+
+## P0 Foundations (done 2026-12-13)
+Monorepo, Hono Worker, D1, CI, OpenAPI skeleton, production on `rezzi.thelowlydev.com`, staging Worker and D1, licenses, decision log.
+Still to do in P0: Cloudflare API token and GitHub secrets for CI deploys (D-035); `design/BRIEFING.md` (D-036); `/spec-design` for Phase 1 (see open design questions in `decisions.md`); Umami Smokehouse model data.
+
+## P1 Engine + owner dashboard
+Scope: Google sign-in, venue setup, hours and service periods, closures, seat cap and sitting length, availability, create and cancel booking, owner day list that auto-refreshes, manual booking, blocks, staff PIN view, booking detail, hosted booking page (functional, minimal), per-venue quota metering and rate limits, signup waitlist at the 50-venue cap with Turnstile, CSV export, usage check job and alerts (D-040).
+No embed, no email (D-024).
+Exit: gates above, plus metering proven against the quota table, plus tenant isolation tests.
+
+## P2 Diner surface
+Scope: designed booking page, embeddable web component with iframe fallback, confirmation page with saved cancel and modify link, add-to-calendar file, accessibility pass (keyboard, screen reader, contrast), English message catalogue, privacy and fair-usage pages.
+Exit: embed verified on Wix, Squarespace, WordPress and plain HTML; accessibility audit clean on the booking flow; gates above.
+
+## P3 Integrate
+Scope: webhooks with signed payloads and retries, API keys, ICS feed for owners, JSON-LD on the booking page, Google Business Profile guide, OpenAPI published with a typed client.
+Exit: a third-party developer integrates from the docs alone; webhook delivery stays within the fair-usage quota table.
+
+## P4 Notify
+Scope: transactional email (confirmation, cancellation, owner alerts), optional reminders, magic-link sign-in as an additional method, request-to-book per-venue mode.
+Exit: delivery rate and bounce handling verified; email volume within the daily quota table.
+
+## P5 Grow
+Scope: WordPress plugin or shortcode, self-host guide and image, i18n contributions (Afrikaans, isiZulu), table-based availability strategy if demanded.
+Exit: a third party completes a self-host install from the guide.
+
+## Before the public-launch gate (not a phase)
+Name clearance (D-015), legal documents for THELOWLYDEV (Pty) Ltd (D-034), POPIA review of the cross-border disclosure (D-032), moving off the maintainer's Cloudflare account (D-023), venue cap and waitlist live (D-020, D-026).
 
 ## Test emphasis
-Concurrency on the last seats, DST boundaries, timezone correctness, idempotent retries, tenant isolation, embed rendering across site builders, email delivery, accessibility.
+Concurrency on the last seats, sitting-length overlap across slots, timezone correctness, idempotent retries, tenant isolation, free-tier metering, embed rendering across site builders, accessibility.

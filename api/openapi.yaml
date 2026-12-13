@@ -7,8 +7,10 @@ info:
     name: AGPL-3.0-only
     identifier: AGPL-3.0-only
 servers:
-  - url: https://rezzi.thelowlydev.workers.dev
-    description: Alpha deployment
+  - url: https://rezzi.thelowlydev.com
+    description: Alpha
+  - url: https://rezzi-staging.thelowlydev.workers.dev
+    description: Staging
 paths:
   /api/v1/health:
     get:

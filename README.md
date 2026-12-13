@@ -2,7 +2,7 @@
 
 Free, open-source table reservations for small restaurants. A diner books a table; the venue sees it on a phone. No server to run, no monthly bill, no developer needed.
 
-Status: pre-alpha. Alpha deployment: https://rezzi.thelowlydev.workers.dev
+Status: pre-alpha. Alpha: https://rezzi.thelowlydev.com
 
 ## Layout
 - `apps/api` — Hono API on Cloudflare Workers with D1 (AGPL-3.0)

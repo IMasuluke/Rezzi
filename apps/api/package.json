@@ -11,7 +11,9 @@
     "test": "vitest run",
     "migrate:local": "wrangler d1 migrations apply rezzi --local",
     "migrate:remote": "wrangler d1 migrations apply rezzi --remote",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler deploy",
+    "migrate:staging": "wrangler d1 migrations apply rezzi-staging --env staging --remote",
+    "deploy:staging": "wrangler deploy --env staging"
   },
   "dependencies": {
     "hono": "^5.0.2"

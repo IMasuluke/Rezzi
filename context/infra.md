@@ -1,20 +1,23 @@
 # Infrastructure
 
-Alpha, deployed 2026-12-13 to Cloudflare free tier.
+Alpha and staging, deployed 2026-12-13 to Cloudflare free tier.
 
 | Item | Value |
 |---|---|
 | Cloudflare account | The maintainer's personal account (`thelowlydev`), `f8d44f1c1aa26fe984179d5b332c2e87`. Move to a project-owned account before public launch (D-023) |
-| Worker | `rezzi` at https://rezzi.thelowlydev.workers.dev |
+| Production Worker | `rezzi` at https://rezzi.thelowlydev.com (custom domain, D-039) and https://rezzi.thelowlydev.workers.dev |
+| Staging Worker | `rezzi-staging` at https://rezzi-staging.thelowlydev.workers.dev, own D1 `rezzi-staging` id `5ee9790c-b4a6-4bf0-877d-ed549b7cbc14` |
 | D1 database | `rezzi`, id `cb9e3704-a577-4402-9607-543de18f1d57`, location hint WEUR (no African hint exists) |
 | Static assets | `apps/api/public`, served without invoking the Worker (`run_worker_first: ["/api/*"]`), so page views do not spend the 100k daily Worker requests |
-| Custom domain | None yet; `workers.dev` only (D-015 name clearance first) |
-| CI | GitHub Actions: lint, typecheck, test. No deploy job yet; needs a scoped Cloudflare API token secret |
+| Custom domain | `rezzi.thelowlydev.com` on the maintainer's zone; revisit after name clearance (D-015) |
+| CI | GitHub Actions: lint, typecheck, test. Deploy jobs (dev to staging, main to production, D-035) still need a scoped Cloudflare API token created in the dashboard and stored as the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repo secrets |
 
 ## Commands
 ```bash
 pnpm --filter @rezzi/api migrate:remote   # apply D1 migrations
-pnpm deploy                               # wrangler deploy
+pnpm deploy                               # production
+pnpm --filter @rezzi/api migrate:staging  # staging D1 migrations
+pnpm --filter @rezzi/api deploy:staging   # staging Worker
 pnpm --filter @rezzi/api types            # regenerate worker-configuration.d.ts after editing wrangler.jsonc
 ```
 
