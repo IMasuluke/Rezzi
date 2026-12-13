@@ -1,6 +1,8 @@
 # Roadmap
 
-Phases are proposals. Each ends with something a real venue can use.
+Phases are proposals pending the planning Q&A. Each ends with something a real venue can use. After every phase there is an evaluation period (D-022): ship, observe against the exit criteria, then decide to proceed, adjust or stop. Phase boundaries and evaluation criteria are being defined in the planning Q&A and will replace this table.
+
+P0 scaffold and first deploy are done: monorepo, Hono Worker, D1, CI, alpha at https://rezzi.thelowlydev.workers.dev (see `infra.md`).
 
 | Phase | Goal | Done when |
 |---|---|---|

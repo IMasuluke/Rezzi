@@ -1,0 +1,23 @@
+{
+  "name": "@rezzi/api",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "dev": "wrangler dev",
+    "types": "wrangler types --env-interface CloudflareBindings",
+    "typecheck": "tsc -p .",
+    "test": "vitest run",
+    "migrate:local": "wrangler d1 migrations apply rezzi --local",
+    "migrate:remote": "wrangler d1 migrations apply rezzi --remote",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "hono": "^5.0.2"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2",
+    "wrangler": "^4.173.1"
+  }
+}
