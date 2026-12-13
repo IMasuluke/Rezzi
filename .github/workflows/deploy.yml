@@ -1,0 +1,43 @@
+name: deploy
+on:
+  push:
+    branches: [dev]
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - name: Skip deploy when Cloudflare secrets are missing
+        if: env.CLOUDFLARE_API_TOKEN == ''
+        run: echo "CLOUDFLARE_API_TOKEN not set; skipping deploy"
+      - name: Staging migrate and deploy
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: |
+          pnpm --filter @rezzi/api migrate:staging
+          pnpm --filter @rezzi/api deploy:staging
+      - name: Staging smoke test
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: curl --retry 6 --retry-delay 5 --retry-all-errors -fsS https://rezzi-staging.thelowlydev.workers.dev/api/v1/health
+      - name: Production migrate and deploy
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: |
+          pnpm --filter @rezzi/api migrate:remote
+          pnpm deploy
+      - name: Production smoke test
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: curl --retry 6 --retry-delay 5 --retry-all-errors -fsS https://rezzi.thelowlydev.com/api/v1/health

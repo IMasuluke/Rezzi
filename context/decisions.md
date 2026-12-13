@@ -6,9 +6,9 @@ Statuses: Accepted (stated by the maintainer), Proposed (recommended, awaiting c
 |---|---|---|---|---|
 | D-001 | Product is open source | Accepted | 2026-12-13 | Maintainer brief |
 | D-002 | Core booking is free | Accepted | 2026-12-13 | Maintainer brief |
-| D-003 | Scope is reservations only, stripped-down Dineplan core | Accepted | 2026-12-13 | Maintainer brief |
+| D-003 | Scope is reservations only, the core of a commercial reservation platform, stripped down | Accepted | 2026-12-13 | Maintainer brief |
 | D-004 | Must be integratable into other sites and systems | Accepted | 2026-12-13 | Maintainer brief |
-| D-005 | Target market: small businesses that cannot afford Dineplan or an integrator | Accepted | 2026-12-13 | Maintainer brief |
+| D-005 | Target market: small businesses that cannot afford a paid reservation platform or an integrator | Accepted | 2026-12-13 | Maintainer brief |
 | D-006 | Stack: TypeScript, Hono, SQLite dialect (D1 hosted, libSQL self-hosted); Preact or Lit widget; React dashboard. TypeScript over Go confirmed; framework and widget library details still proposed | Accepted | 2026-12-13 | Maintainer confirmed TS over Go; one codebase on free tier and self-host; see options.md §STACK |
 | D-007 | Delivery: businesses sign up to a hosted multi-tenant service; self-host from the same codebase stays possible | Accepted | 2026-12-13 | Maintainer: this is something businesses sign up to |
 | D-008 | Integration order: link, embed, API plus webhooks, ICS, then WordPress plugin | Proposed | 2026-12-13 | Lowest owner effort first |
@@ -38,7 +38,7 @@ Statuses: Accepted (stated by the maintainer), Proposed (recommended, awaiting c
 | D-032 | Data residency: D1 in WEUR (no African region); disclose cross-border processing in the privacy policy; minimal PII and retention limits; revisit if a venue requires SA-resident data | Accepted | 2026-12-13 | Maintainer |
 | D-033 | Booking confirmation: auto-confirm by default; request-to-book is an optional per-venue mode added later | Accepted | 2026-12-13 | Maintainer |
 | D-034 | Operating entity: THELOWLYDEV (Pty) Ltd operates the hosted service; legal documents (terms, privacy, fair usage) written for it before public launch | Accepted | 2026-12-13 | Maintainer |
-| D-035 | Environments: feature branches to `dev` by PR, `dev` auto-deploys to a staging Worker and D1; `main` deploys to production via PR from `dev`; scoped Cloudflare API token held as a GitHub secret | Accepted | 2026-12-13 | Maintainer |
+| D-035 | Work is agent-driven: feature branches merge to `dev` freely with no branch protection and no PR gate. Every push to `dev` runs checks, then migrates and deploys staging, smoke-tests it, then migrates and deploys production and smoke-tests that. `main` is not used yet. Deploy needs `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repo secrets (pending) | Accepted | 2026-12-13 | Maintainer: deploy freely on merge to dev. Supersedes the earlier staging-then-main flow |
 | D-036 | UI design: write `design/BRIEFING.md`, produce designs in Claude Design, import, then implement | Accepted | 2026-12-13 | Maintainer |
 | D-037 | New-venue defaults: sitting 90 min, slots every 30 min, lead time 2 h, cutoff 1 h, horizon 60 days, free cancellation until 2 h before, max party 8 (larger groups told to phone) | Accepted | 2026-12-13 | Maintainer; all editable per venue |
 | D-038 | Diner pages are English only in the first release; all strings in a message catalogue so Afrikaans and isiZulu can be contributed | Accepted | 2026-12-13 | Maintainer |

@@ -10,7 +10,7 @@ Alpha and staging, deployed 2026-12-13 to Cloudflare free tier.
 | D1 database | `rezzi`, id `cb9e3704-a577-4402-9607-543de18f1d57`, location hint WEUR (no African hint exists) |
 | Static assets | `apps/api/public`, served without invoking the Worker (`run_worker_first: ["/api/*"]`), so page views do not spend the 100k daily Worker requests |
 | Custom domain | `rezzi.thelowlydev.com` on the maintainer's zone; revisit after name clearance (D-015) |
-| CI | GitHub Actions: lint, typecheck, test. Deploy jobs (dev to staging, main to production, D-035) still need a scoped Cloudflare API token created in the dashboard and stored as the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repo secrets |
+| CI | `ci.yml` checks on PRs and pushes; `deploy.yml` on every push to `dev`: checks, staging migrate and deploy, smoke test, production migrate and deploy, smoke test (D-035). Deploy steps skip until the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repo secrets exist. Token needs: Account Workers Scripts Edit, D1 Edit; Zone Workers Routes Edit and DNS Edit on thelowlydev.com |
 
 ## Commands
 ```bash

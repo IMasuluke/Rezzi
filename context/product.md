@@ -4,7 +4,7 @@
 Rezzi is a free, open-source reservation widget and dashboard that a small restaurant can switch on in minutes, with no developer and no monthly bill.
 
 ## Problem
-Small venues (cafes, bistros, wine farms, pubs, guesthouse restaurants) take bookings by phone, WhatsApp and Instagram DMs. That loses bookings after hours and burns staff time. Dineplan-class tools solve this but cost a monthly fee, and often a setup fee or a technical integrator to wire into the venue's site. Owners with no IT person stay on WhatsApp.
+Small venues (cafes, bistros, wine farms, pubs, guesthouse restaurants) take bookings by phone, WhatsApp and Instagram DMs. That loses bookings after hours and burns staff time. Paid reservation platforms solve this but cost a monthly fee, and often a setup fee or a technical integrator to wire into the venue's site. Owners with no IT person stay on WhatsApp.
 
 ## Market and region
 South Africa first (D-018): SAST, ZAR, POPIA, local phone formats, local venue types. Pilot candidate: a venue in Hartbeespoort (D-019, unconfirmed).
